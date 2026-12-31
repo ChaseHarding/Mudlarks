@@ -25,7 +25,7 @@ To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a b
 - `index.html`: the whole game, ready to run. Make changes here.
 - `robot.js`: the enemy robot model.
 - `soldier.js`: the soldier and rifle models.
-- `source/`: the mission code (`war.js`), dust storm (`vol.js`) and air battle (`sky.js`) on their own, for reading. The game does not load them.
+- `source/`: the mission code (`war.js`), dust storm (`vol.js`), air battle (`sky.js`) and sound and music (`snd.js`) on their own, for reading. The game does not load them.
 
 ## Credits
 
