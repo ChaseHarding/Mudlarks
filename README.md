@@ -4,7 +4,7 @@ A 3D squad shooter that runs in the browser. You are a rifle soldier with the Mu
 
 ## Play
 
-Open `index.html` in a browser. It needs an internet connection the first time, to load three.js and the font.
+Try it with this link: https://chaseharding.github.io/Mudlarks/
 
 To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
 
