@@ -4,7 +4,7 @@ A 3D squad shooter that runs in the browser. You are a rifle soldier with the Mu
 
 ## Play
 
-Try it with this link: https://chaseharding.github.io/Mudlarks/
+Open `index.html` in a browser. It needs an internet connection the first time, to load three.js and the font.
 
 To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
 
@@ -13,7 +13,7 @@ To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a b
 | Key | Action |
 |---|---|
 | WASD, Shift, Space | Move, sprint, jump |
-| C | Crouch |
+| C | Crouch, or slide while sprinting |
 | Left click, right click | Fire, aim |
 | R, G | Reload, throw a charge |
 | F | Send the squad forward or call it back |
@@ -25,9 +25,9 @@ To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a b
 - `index.html`: the whole game, ready to run. Make changes here.
 - `robot.js`: the enemy robot model.
 - `soldier.js`: the soldier and rifle models.
-- `source/`: the mission code (`war.js`) and dust storm code (`vol.js`) on their own, for reading. The game does not load them.
+- `source/`: the mission code (`war.js`), dust storm (`vol.js`) and air battle (`sky.js`) on their own, for reading. The game does not load them.
 
 ## Credits
 
-- Enemy robots: [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by [Milin Andrei](https://sketchfab.com/milinam2002), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: recoloured, re-posed and re-equipped.
+- Enemy robots: [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by [Milin Andrei](https://sketchfab.com/milinam2002), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: recoloured, re-posed and re-equipped. Keep this credit if you share the game.
 - [three.js](https://threejs.org), MIT licence.
