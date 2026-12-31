@@ -29,5 +29,5 @@ To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a b
 
 ## Credits
 
-- Enemy robots: [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by [Milin Andrei](https://sketchfab.com/milinam2002), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: recoloured, re-posed and re-equipped. Keep this credit if you share the game.
+- Enemy robots: [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by [Milin Andrei](https://sketchfab.com/milinam2002), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: recoloured, re-posed and re-equipped.
 - [three.js](https://threejs.org), MIT licence.
