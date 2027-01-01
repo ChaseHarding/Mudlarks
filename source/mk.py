@@ -72,11 +72,11 @@ fo=z(fo,'noise(.3,.4,500);',"snd('splash',.8,at3(e,0),{ref:12});")
 print('left foes',re.findall(r"(?:sfx\.\w+|noise|tone)\([^;]{0,60}",gn+fo))
 assert " P." not in fo and "hoop" not in fo
 bs=cut("function bossStep(d)","function hitBoss(").replace("foes.length<3","foes.length<5").replace("sfx.shot();open()","snd('cannon',1.1,[b.x,4,b.z],{r:.85,ref:20,s:.4});open()").replace("b.y=0;sfx.boom();","b.y=0;bang(b.x,.5,b.z,1.1,.7);snd('crunch',.8,[b.x,1,b.z],{r:.5,ref:20});").replace("b.s='leap';","b.s='leap';snd('whoosh',1,[b.x,4,b.z],{r:.35,ref:22});")
-fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorAt.p=p||{};return CQ&&b<=0&&Math.abs(x)>31?gy(x,z):b}');dr=cut("function drop(e)","function addPal")
+fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorAt.p=p||{};if(CQ&&b<=0){const g=gy(x,z);return g>y+2.4?-99:g}return b}');dr=cut("function drop(e)","function addPal")
 ef=cut(" // effects\n","let camD=")
 st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -121,6 +121,9 @@ q('<script src="robot.js"></script>','<script src="robot.js"></script>\n<script 
 w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.'+(CQ?' In a Heron, the mouse steers, W and S change speed, Shift boosts and G drops a bomb. In a Mudcrab, G launches rockets. On a Skimmer, Shift boosts, Space hops and G drops a charge. Hold E to get in or out.':''),[]")
 _t="o.man.m.emissive.copy(o.m.emissive);"
 assert E.count(_t)==1
+_f='if(e.vy<=0&&e.y<=f){e.y=f;'
+assert _f in w,'foe floor'
+w=w.replace(_f,'if(e.vy<=0&&e.y<=f){e.y=CQ&&f-e.y>.5?e.y+.1:f;',1)
 E=E.replace(_t,_t+"if(e.el&&e.hurt<=0){const k=e.el=='volatile'?.55+.45*Math.sin(t*9+e.id):1;o.man.m.emissive.set(e.el=='tough'?'#6a4800':e.el=='fast'?'#00506a':'#b01800').multiplyScalar(k)}")
 open('index.html','w').write(h+E+w)
 
