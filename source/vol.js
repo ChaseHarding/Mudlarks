@@ -1,7 +1,7 @@
 /* ---------- dust storm: a lit volume marched through the scene ---------- */
 const NL=tc()?6:12,NS=12,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
 let calmK=1,vq=tc()?1:2,V0=null,V1=null,R2=null;
-const dustAt=z=>{let d=lerp(.2,.72,sm(14,50,-z));d=lerp(d,1,sm(75,118,-z));return(LV==2?.25:lerp(d,.58,sm(158,186,-z)))*kk()},kk=()=>mode=='title'?1.5:calmK*crK;
+const dustAt=z=>{let d=lerp(.2,.72,sm(14,50,-z));d=lerp(d,1,sm(75,118,-z));return(LV==2?.25:lerp(d,.58,sm(158,186,-z)))*kk()},kk=()=>mode=='title'?1.5:calmK*crK*(END?END.shk||1:1);
 const nz3=(()=>{const n=32,g=[4,8,16].map((q,o)=>{const a=[];for(let i=0;i<q*q*q;i++)a.push(H(i*1.37+o*911));return a}),d=new Uint8Array(n*n*n),f=(o,q,x,y,z)=>{x=x*q/n;y=y*q/n;z=z*q/n;const X=x|0,Y=y|0,Z=z|0,e=t=>t*t*(3-2*t),u=e(x-X),v=e(y-Y),w=e(z-Z),G=(a,b,c)=>g[o][(a%q)+(b%q)*q+(c%q)*q*q],L=(a,b,t)=>a+(b-a)*t;return L(L(L(G(X,Y,Z),G(X+1,Y,Z),u),L(G(X,Y+1,Z),G(X+1,Y+1,Z),u),v),L(L(G(X,Y,Z+1),G(X+1,Y,Z+1),u),L(G(X,Y+1,Z+1),G(X+1,Y+1,Z+1),u),v),w)};let i=0;for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++)d[i++]=255*(f(0,4,x,y,z)*.55+f(1,8,x,y,z)*.3+f(2,16,x,y,z)*.15);if(!POST)return null;const t=new T.DataTexture3D(d,n,n,n);t.format=T.RedFormat;t.type=T.UnsignedByteType;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=t.wrapT=t.wrapR=T.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;return t})();
 const v4s=n=>Array.from({length:n},()=>new T.Vector4);
 const vU={dp:U(null),sh:U(null),hs:U(0),sM:U(new T.Matrix4),iP:U(new T.Matrix4),cW:U(new T.Matrix4),cp:U(new T.Vector3),nz:U(nz3),t:U(0),K:U(1),sd:U(SUN),lp:U(v4s(NL)),lc:U(v4s(NL)),ld:U(v4s(NL)),bl:U(v4s(NS)),bh:U(v4s(NS)),tp:U(v4s(7)),tk:U(0),tf:U(0),lv:U(0),mo:moodU,rs:U(new T.Vector2)};
