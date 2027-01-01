@@ -83,7 +83,7 @@ function hurtFoe(e,n,dx,dz,kind,mine){if(e.hp<=0)return;if(e.mk>time)n*=1.6;if(e
  if(e.plate&&kind=='boom'){e.plate=false;e.o.pl.visible=false;snd('clank',1,at3(e),{r:.7});snd('crunch',.8,at3(e),{r:.8});shatter(e.x,1,e.z,8)}
  e.hp-=n;e.hurt=.09;if(e.hp<=0){if(END)slain(e,mine);else if(CQ&&mine)CQ.k.n++}if(mine){hitT=time;if(e.hp<=0)tone(990,.09,.2,'triangle',1500);else tone(760,.04,.13,'triangle')}if(kind=='gun')snd(Math.random()<.5?'ping':'ping2',mine?.42:.2,at3(e),{j:.14,ref:10});if(kind=='long')snd('crunch',.3,at3(e),{r:1.5});if(kind=='arc'){e.stun=Math.max(e.stun,.85);e.burst=e.wind=e.atk=0;if(Math.random()<.7)spark(e.x,e.y+1.2,e.z,3)}else if(kind=='boom'){e.stun=1.1;e.burst=e.wind=e.atk=0;const hv=e.boss?.2:1;e.stun*=hv;e.vx=dx*11*hv;e.vz=dz*11*hv;if(e.k!='drift'&&!e.boss)e.vy=5}else{e.vx+=dx*.9;e.vz+=dz*.9;if(e.wind>0&&!e.lk&&Math.random()<.3)e.wind+=.1}spark(e.x-dx*.3,e.y+e.h*.55,e.z-dz*.3,2)}
 function boom(x,y,z,r,n){blast(x,y,z,r*.62);bang(x,y,z,1);quake(.8*clamp(1.4-hyp(x-P.x,z-P.z)/22,0,1));flashL.position.set(x,y+1,z);flashL.intensity=4;puff(x,y,z,'#ffb060',12);puff(x,y+.6,z,'#5a4a5a',10);for(let i=0;i<14;i++)bit(x,y,z,['#ffd36b','#6a5a4a','#3a3440'][i%3],7,R(1.6,.6),1.1);ringFx(x,.3,z,r,30,'#ffd9a0');for(const e of foes){const q=hyp(e.x-x,e.z-z);if(q<r&&Math.abs(e.y-y)<5)hurtFoe(e,n*(1-q/r*.6),e.x-x,e.z-z,'boom',1)}if(boss&&hyp(boss.x-x,boss.z-z)<r+1.5)hitBoss(12,x,2,z);if(CQ&&n)cqSplash(x,y,z,r,n,0,1,1)}
-function hurt(x,z,n=2.6){if(over||ending||P.down>0||mode!='play'||P.inv>time)return;if(P.veh)return hitV(P.veh,n*1.3);P.hp-=(n===1?3:n)*(CQ?.62:1)*UP.arm*(END?Math.min(2.2,1+.035*(END.w-1)):1);P.last=time;P.hx=x;P.hz=z;ouch=1;quake(.35);snd('hurt',.85,null,{s:.05});if(P.hp<=0)fall()}
+function hurt(x,z,n=2.6){if(over||ending||P.down>0||mode!='play'||P.inv>time)return;if(P.veh)return hitV(P.veh,n*1.3);P.hp-=(n===1?3:n)*(CQ?.74:1)*UP.arm*(END?Math.min(2.2,1+.035*(END.w-1)):1);P.last=time;P.hx=x;P.hz=z;ouch=1;quake(.35);snd('hurt',.85,null,{s:.05});if(P.hp<=0)fall()}
 function hurtPal(a,n){if(a.down||ending)return;a.hp-=n*(a.n?.7:1)/UP.sqh*(END?Math.min(2,1+.03*(END.w-1)):1);a.hurt=.15;if(a.hp<=0){a.down=a.n?1:9;a.dt=0;if(a.n){say(a.n,['I am hit!','Down! I am down!','Not my best moment!'][Math.random()*3|0]);if(!hintR){hintR=1;hint(key('Hold E beside a fallen squadmate to get them up.','Stand beside a fallen squadmate to get them up.'),6)}}}}let hintR=0;
 const up=a=>{a.down=0;a.hp=a.mx;a.rv=0};
 /* no one gets left: a standing squadmate drags you up, twice per stretch */
@@ -116,6 +116,7 @@ function squad(d){if(ride)return;const fight=foes.length>0||craw.on&&craw.s=='fi
 @@CQ@@
 @@SKIM@@
 @@BELLS@@
+@@SQUAD@@
 @@CLS@@
 /* ---------- step ---------- */
 function step(d){time+=d;if(!ending)st.time+=d;if(time>hintUntil)$('hint').hidden=true;for(const t of timers)t.t-=d;const due=timers.filter(t=>t.t<=0);timers=timers.filter(t=>t.t>0);due.forEach(t=>t.f());if(mode!='play')return;radio(d);use=null;
@@ -140,7 +141,7 @@ function step(d){time+=d;if(!ending)st.time+=d;if(time>hintUntil)$('hint').hidde
  for(const w of waves){w.r+=11*d;if(Math.abs(hyp(P.x-w.x,P.z-w.z)-w.r)<.55&&P.y<.6)hurt(w.x,w.z,1.6);for(const a of pals)if(Math.abs(hyp(a.x-w.x,a.z-w.z)-w.r)<.1)hurtPal(a,1)}waves=waves.filter(w=>w.r<30);
  for(const s of shots){if(!s.wz&&!s.bomb&&hyp(s.x-P.x,s.z-P.z)<2.7&&Math.abs(s.y-P.y-1.4)<2){s.wz=1;snd('whiz',.6,[s.x,s.y,s.z],{ref:5,j:.2,s:.05})}s.x+=s.vx*d;s.y+=s.vy*d;s.z+=s.vz*d;s.l-=d;if(!s.bomb&&blk(s.x,s.y,s.z,.35)){s.l=0;continue}if(s.y<.05+(CQ?gy(s.x,s.z):0)&&floorAt(s.x,s.z,1)>-9||BL.some(b=>s.y<b.h&&Math.abs(s.x-b.x)<b.hw&&Math.abs(s.z-b.z)<b.hd)){s.l=0;puff(s.x,Math.max(.1,s.y),s.z,s.bomb?'#ffb060':'#ff9a5c',s.bomb?10:3);if(s.bomb){blast(s.x,.5,s.z,2.4,.8);bang(s.x,.5,s.z,.62,1.25);quake(.25*clamp(1.4-hyp(s.x-P.x,s.z-P.z)/14,0,1));if(hyp(s.x-P.x,s.z-P.z)<2.1)hurt(s.x,s.z,3);for(const a of pals)if(hyp(s.x-a.x,s.z-a.z)<2)hurtPal(a,2)}continue}
   if(P.veh?hyp(s.x-P.x,s.y-P.veh.y-P.veh.cy,s.z-P.z)<P.veh.r:hyp(s.x-P.x,s.z-P.z)<.45&&s.y>P.y&&s.y<P.y+P.ch+.42){hurt(s.x-s.vx,s.z-s.vz,s.rail?4.6:2);s.l=0}else for(const a of pals)if(!a.down&&hyp(s.x-a.x,s.z-a.z)<.42&&s.y<a.y+a.ch+.42){hurtPal(a,s.rail?4:1.7);s.l=0;break}}shots=shots.filter(s=>s.l>0);
- gearStep(d);squadAnchor(d,squad);if(LV==2&&!CQ)level2Step(d);if(END)endStep(d);if(CQ)ride?rideStep(d):cqStep(d);
+ gearStep(d);grenStep(d);squadAnchor(d,squad);if(LV==2&&!CQ)level2Step(d);if(END)endStep(d);if(CQ)ride?rideStep(d):cqStep(d);
  // the wider battle: smoke, far guns
  smokeT-=d;if(smokeT<=0&&!(hq&&POST)){smokeT=.16;for(const[x,z]of SMOKE)if(Math.abs(z-P.z)<75)bit(x+R(.6,-.6),.6,z+R(.6,-.6),R()<.12?'#ff9a4d':['#4a3a4e','#5e4a5c','#3a2e40'][R(3)|0],.5,R(5.5,2.5),2.6,-3.4)}artT-=d;if(artT<=0&&!ending&&LV==1){artT=R(3.4,1.4);const a=R(TAU),x=P.x+Math.cos(a)*R(60,30),z=P.z-R(60,5);snd('far',1,[x,0,z],{ref:60,j:.2,s:.35});if(Math.random()<.4)snd('far',.7,[x,0,z],{ref:60,r:.8,at:.35,s:.3});blast(x,1,z,5.5);if(!hq)for(let i=0;i<9;i++)bit(x,0,z,i%2?'#ffb060':'#5a4a5a',9,R(5,2),1.4,9)}
  if(!P.down&&!ride)for(const t of trig)if(!t.done&&P.z<=t.z&&!arena&&mode=='play'){t.done=true;t.go();break}

@@ -76,7 +76,7 @@ fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorA
 ef=cut(" // effects\n","let camD=")
 st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -121,6 +121,19 @@ q('<script src="robot.js"></script>','<script src="robot.js"></script>\n<script 
 w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.'+(CQ?' In a Heron, the mouse steers, W and S change speed, Shift boosts and G drops a bomb. In a Mudcrab, G launches rockets. On a Skimmer, Shift boosts, Space hops and G drops a charge. Hold E to get in or out.':''),[]")
 _t="o.man.m.emissive.copy(o.m.emissive);"
 assert E.count(_t)==1
+def zz(t,a,b,n=1):
+    assert a in t,a[:90];return t.replace(a,b,n)
+E=zz(E,"{crock:0,spit:1,shield:2,drift:0}","{crock:0,spit:1,shield:2,drift:0,mend:0,rigg:0}")
+E=zz(E,"const FL={drift:[.07,.86,.9],","const FL={mend:[.07,.86,.8],rigg:[.07,.86,1],drift:[.07,.86,.9],")
+E=zz(E,"EY={drift:","EY={mend:['#8fffa0','#e8ffe8',1.3],rigg:['#8fc0ff','#ffffff',1.3],drift:")
+E=zz(E,"const TINT={","const TINT={mend:'#3fae58',rigg:'#3f6fd0',")
+E=zz(E,"o.k=0;o.pose=(e,t)=>pose(o,e,t);","if(k=='mend'||k=='rigg')gearUp(o,k);o.k=0;o.pose=(e,t)=>pose(o,e,t);")
+w=zz(w,"drift:1,shield:2.3}[k],","drift:1,shield:2.3}[k]||2.1,")
+w=zz(w,"[want,str]=gunner(e,q,d);","{[want,str]=gunner(e,q,d);if(e.sq)[want,str]=sqMove(e,want,str)}")
+w=zz(w,"clamp(angd(Math.atan2(dx,dz),e.a)","clamp(angd(e.fa??Math.atan2(dx,dz),e.a)")
+w=zz(w,"{e.dead=1;st.broke++;shatter(","{e.dead=1;st.broke++;foeDown(e);shatter(")
+w=zz(w,"function gunner(e,q,d){const los=clear(e),sw=Math.sin(time*.8+e.id*3);","function gunner(e,q,d){if(e.k=='mend'||e.k=='rigg'){const r=crewAct(e,q,d);if(r)return r}const los=clear(e),sw=Math.sin(time*.8+e.id*3);")
+w=zz(w,"const clear=e=>{for(let i=1;i<12;i++){const k=i/12,x=e.x+(e.tp.x-e.x)*k,z=e.z+(e.tp.z-e.z)*k,y=e.y+1.6+(e.tp.y+e.tp.ch-e.y-1.6)*k;","const clear=e=>{for(let i=1;i<12;i++){const k=i/12,x=e.x+(e.tp.x-e.x)*k,z=e.z+(e.tp.z-e.z)*k,y=e.y+1.6+(e.tp.y+e.tp.ch-e.y-1.6)*k;if(CQ&&extraH(x,z)>.3&&gy(x,z)>y)return false;")
 _f='if(e.vy<=0&&e.y<=f){e.y=f;'
 assert _f in w,'foe floor'
 w=w.replace(_f,'if(e.vy<=0&&e.y<=f){e.y=CQ&&f-e.y>.5?e.y+.1:f;',1)
