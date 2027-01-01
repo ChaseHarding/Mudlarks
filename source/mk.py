@@ -76,7 +76,15 @@ fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorA
 ef=cut(" // effects\n","let camD=")
 st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
+def y9(t,a,b,n=1):
+    assert a in t,a[:90];return t.replace(a,b,n)
+E=y9(E,"if(R0.tex)m.userData.tc={value:new T.Color(tint)};","if(R0.tex){m.userData.tc={value:new T.Color(tint)};surf(m,10,.8,.45)}")
+i9=E.index("const rn=new T.WebGLRenderer(");j9=E.index(";",E.index("new T.PerspectiveCamera(",i9))+1
+E=E[:j9]+"\n"+open('mat.js').read()+E[j9:]
+E=y9(E,"new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16})","surf(new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16}),-1)")
+E=y9(E,"const grassM=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4});","const grassM=surf(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4}),-1);")
+E=y9(E,"function setHQ(v){hq=v;","function setHQ(v){hq=v;detailQ();")
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@FLORA@@',open('flora.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell

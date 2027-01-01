@@ -22,7 +22,7 @@ function setLoad(l){load2=l;if(P){P.wp=l;P.mags=l.map(magOf);P.ws=0;P.wk=l[0];P.
 /* firing */
 const arcG={x:0,y:0,z:0,t:-9};
 function zap(a,b){const n=5,p=[a];for(let i=1;i<n;i++){const k=i/n,j=.32*Math.sin(k*PI);p.push([a[0]+(b[0]-a[0])*k+R(j,-j),a[1]+(b[1]-a[1])*k+R(j,-j),a[2]+(b[2]-a[2])*k+R(j,-j)])}p.push(b);for(let i=0;i<n;i++){tracer(p[i],p[i+1],1);const t=trP[(tri+63)%64];t.l=.17;t.m.scale.x=t.m.scale.y=2;t.m.material.color.set(i%2?'#c8f4ff':'#6fd0ff')}Object.assign(arcG,{x:b[0],y:b[1],z:b[2],t:time})}
-const kitM=new T.MeshStandardMaterial({vertexColors:true,roughness:.48,metalness:.3,envMapIntensity:.85});const midOf=e=>[e.x,e.y+(e.k=='drift'?.35:1.15*(e.sz||1)),e.z];
+const kitM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.48,metalness:.3,envMapIntensity:.95}),0,.9,.4);const midOf=e=>[e.x,e.y+(e.k=='drift'?.35:1.15*(e.sz||1)),e.z];
 function fireGun(){const w=G(),k=P.wk,c=cam.position;if(k==4){P.spin=time-(P.sT||-9)<.35?Math.min(1,(P.spin||0)+.17):0;P.sT=time;P.slow=time+.2}const back=view==3?3:0,sp=((P.aim?.0035:k==2?.03:.016)*(P.low?.6:1)+P.mv*.012*(P.sl>0||!P.on?2:1)+P.heat*.012)*w.sp,see=(q,far)=>{const d=aimDir(q);return[ray([c.x+d[0]*back,c.y+d[1]*back,c.z+d[2]*back],d,far),d]},m=muzzle();let hit=false;
  if(k==0){const r=bullet(m,see(sp)[0].p,1,true);hit=r.e||r.cw||r.b||r.v&&r.v.open>.5;P.heat=Math.min(1,P.heat+.16);snd('rifle',.62,null,{j:.035,s:.26,gap:0})}
  if(k==4||k==5){const r=bullet(m,see(sp)[0].p,k==4?.66:1.7,true);hit=r.e||r.cw||r.b||r.v&&r.v.open>.5;P.heat=Math.min(1,P.heat+(k==4?.07:.3));if(k==4){snd('heavy',.6,null,{j:.04,s:.24,r:.85+P.spin*.25,gap:0});if(Math.random()<.5)quake(.06)}else snd('rifle',.7,null,{j:.03,s:.26,r:.8,gap:0})}
