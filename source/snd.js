@@ -11,6 +11,11 @@ const gun=(name,d,o)=>gen(name,d,nz=>{const f1=svf(),f2=svf(),f3=svf(),f4=svf(),
 gun('rifle',.6,{bf:1500,bl:300,bk:24,th:190,tl:54,tk:15,zf:2900,zl:230,zk:30,z:.55,tail:7,dr:2.3});
 gun('squad',.45,{bf:1300,bl:420,bk:30,th:150,tl:75,tk:24,zf:2300,zl:320,zk:36,z:.6,tail:10,dr:1.7});
 gun('heavy',.6,{bf:900,bl:210,bk:20,th:170,tl:44,tk:12,zf:1500,zl:150,zk:26,z:.5,tail:7,dr:2.6});
+gun('scat',.85,{bf:720,bl:180,bk:14,th:150,tl:42,tk:9,zf:900,zl:110,zk:20,z:.35,tail:5,dr:2.9,ck:34});
+gun('long',1.2,{bf:1900,bl:240,bk:16,th:210,tl:44,tk:8,zf:3600,zl:190,zk:22,z:.7,tail:4,dr:2.7,ck:30});
+gen('arc',.75,(nz,r)=>{const f=svf(),g=svf(),p=osc(),q=osc();let a=0,n=0;return t=>{if(n--<=0){a=r()<.62?.4+r():0;n=40+r()*260|0}return Math.tanh((f(nz()*a,2600+1800*ex(t,6),1.1).b*2.2+W(p(118))*a*.35+S(q(1500*ex(t,10)+160))*ex(t,9)*.7+g(nz(),5200).h*ex(t,60))*ex(t,5.2)*1.9)}});
+gen('scan',1.6,()=>{const p=osc(),q=osc(),s=osc();return t=>S(p(880+260*ex(t,30)))*ex(t,3.4)*.6*Math.min(1,t/.006)+(t>.16?S(q(1320))*ex(t-.16,3.8)*.45:0)+S(s(220+900*Math.min(1,t/.5)))*ex(t,7)*.25});
+gen('swap',.34,nz=>{const f=svf(),g=svf();return t=>(t>.02?f(nz(),2400,1.5).b*ex(t-.02,80)*1.3:0)+(t>.19?g(nz(),1300,1.3).b*ex(t-.19,48)*1.8:0)});
 gun('cannon',1.1,{bf:650,bl:140,bk:10,th:130,tl:36,tk:6,zf:700,zl:80,zk:14,z:.7,tail:4,dr:2.6,ck:60});
 gen('foe',.6,nz=>{const f=svf(),h=svf(),p=[osc(),osc(),osc(),osc()];return t=>Math.tanh((S(p[0](130*ex(t,26)+62))*ex(t,17)*1.5+f(nz(),620*ex(t,12)+180,.9).b*ex(t,24)*1.8+(S(p[1](418))+S(p[2](689))*.7+S(p[3](1147))*.5)*ex(t,16)*.3+h(nz(),4200).h*ex(t-.03,11)*.16)*1.8)});
 gen('railup',1.45,nz=>{const p=osc(),q=osc(),f=svf();return t=>{const k=Math.min(1,t/1.12),F=260+1500*k**2.2;return(S(p(F))*.7+W(q(F*.501))*.16+f(nz(),F*2,5).b*.35)*(k*k)*(.75+.25*Math.sin(t*(40+90*k)))*(t>1.12?ex(t-1.12,3):1)}});
@@ -45,6 +50,7 @@ gen('pluck',1.8,nz=>{const L=Math.round(SR/(D3*2)),b=new Float32Array(L);for(let
 /* loops: whole cycles only, so they join up */
 loopG('heron',2,nz=>{const p=[osc(),osc(),osc(),osc()],f=svf(),g=svf();return t=>(S(p[0](184))+S(p[1](276.5))*.6+S(p[2](739))*.28+S(p[3](1106))*.2)*.35*(1+.12*S(t*6))+f(nz(),900,.8).b*1.1+g(nz(),3200,1).b*.25},.7);
 loopG('rivet',2,nz=>{const p=osc(),q=osc(),f=svf(),g=svf();return t=>{const k=(t*23)%1,e=ex(k/23,70);return Math.tanh((W(p(69))*.4+S(q(46))*.25+f(nz(),520,1).b*e*2.4+g(nz(),1700,.8).b*e*1.4)*1.3)}},.7);
+loopG('jet',1.6,nz=>{const f=svf(),g=svf(),p=osc();return t=>Math.tanh(f(nz(),620,.7).b*2.2+g(nz(),2600,.8).b*.8+S(p(85))*.35)},.75);
 loopG('fire',3,(nz,r)=>{const f=svf(),g=svf();let c=0;return()=>{if(r()<.0011)c=.5+r();c*=.985;return f(nz(),380,.6).l*1.5+g(nz()*c,2600,1).b*2}},.7);
 loopG('wind',4,nz=>{let l=0;const f=svf();return t=>{l=l*.985+nz()*.03;return l*5+f(nz(),700,.5).b*.2}},.8);
 /* a whole front, heard from inside it */
@@ -90,7 +96,7 @@ let hbT=0,mixOn=0;function audioStep(d){if(!A||!P)return;const t=ac.currentTime,
  const n=foes.filter(e=>e.hp>0&&hyp(e.x-P.x,e.z-P.z)<44).length,w=ending?0:boss&&boss.s!='dead'||craw.on&&craw.s!='dead'?1:ride?.45+.028*ride.t:crash?.78:arena?clamp(.6+n*.05,0,.92):n?clamp(.34+n*.07,0,.78):LV==2?.5:.1;if(on||ending)mix+=(w-mix)*Math.min(1,d*(w>mix?1.3:.22));if(on||ending)music();
  A.muf=Math.max(0,A.muf-d*.62);const low=on&&!P.down?sm(3.6,1,P.hp):0;A.lp.frequency.setTargetAtTime(19000*Math.pow(.045,Math.max(A.muf,P.down&&on?.75:0,low*.5)),t,A.muf>.4?.02:.12);
  if(on&&P.hp<3.6&&!P.down){hbT-=d;if(hbT<=0){hbT=.62+P.hp*.09;snd('heart',.75,null,{s:0,j:0})}}
- if(!on)return;const wk=dustAt(cam.position.z);loop('wind','wind',wk*(.3+.13*Math.sin(time*.7)+.07*Math.sin(time*1.9)),null,.85+.12*Math.sin(time*.53));loop('battle','battle',LV==2&&!ending?.62:0,null,1);loop('ride','heron',ride?.4:0,null,.55);loop('ride2','rivet',ride?.16:0,null,.7);loop('fire','fire',wreckFire.visible?.55:0,[WX,1.4,WZ-2],1,7);
+ if(!on)return;const wk=dustAt(cam.position.z);loop('wind','wind',wk*(.3+.13*Math.sin(time*.7)+.07*Math.sin(time*1.9)),null,.85+.12*Math.sin(time*.53));loop('jet','jet',P.jet?.5:0,null,.9+P.jf*.25);loop('battle','battle',LV==2&&!ending?.62:0,null,1);loop('ride','heron',ride?.4:0,null,.55);loop('ride2','rivet',ride?.16:0,null,.7);loop('fire','fire',wreckFire.visible?.55:0,[WX,1.4,WZ-2],1,7);
  duels.forEach((o,i)=>{for(const k of['a','b']){const g=o[k],h=!!g.jets;loop('d'+i+k,h?'heron':'rivet',g.visible?(o.down>0&&k=='a'?.6:.34):0,[g.position.x,g.position.y,g.position.z],o.down>0&&k=='a'?1.35-o.down*.12:1,15)}});
  loop('hr','heron',crash&&crash.s<2&&heron.visible?.95*(crash.s?Math.max(0,1-crash.k):1):0,[heron.position.x,heron.position.y,heron.position.z],crash&&crash.hit?.86+Math.sin(crash.t*13)*.12-(crash.t-2.7)*.05:1,24);loop('hu','rivet',hunter.visible?.95:0,[hunter.position.x,hunter.position.y,hunter.position.z],1.1,24);
  for(const e of foes)if(e.k!='drift'&&e.hp>0){const c=Math.floor((e.ph||0)/PI+.5);if(e.sc!=null&&c!=e.sc)snd('clunk',e.k=='shield'?.5:.3,[e.x,e.y,e.z],{r:e.k=='shield'?.75:1.05,j:.1,ref:6,s:.1});e.sc=c}

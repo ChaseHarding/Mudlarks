@@ -32,7 +32,7 @@ function volFill(){const L=[],add=(x,y,z,f,c,i,dx=0,dy=0,dz=0,cn=-1)=>{if(L.leng
  if(flashL.intensity>.08)add(flashL.position.x,flashL.position.y,flashL.position.z,.05,[1,.5,.2],Math.min(flashL.intensity,4)*.42);
  if(crash&&crash.hit&&crash.s<2)add(heron.position.x,heron.position.y,heron.position.z-1,.02,[1,.5,.18],1.5);if(wreckFire.visible&&hyp(P.x-WX,P.z-WZ)<45)add(WX+.7,1.4,WZ-2,.09,[1,.48,.16],1+Math.sin(time*11)*.16);
  if(boss&&boss.s!='dead')add(boss.x+Math.sin(boss.a)*1,boss.y+4.3,boss.z+Math.cos(boss.a)*1,.05,[1,.42,.12],boss.open>0?1.7:.7);
- if(mode=='play'&&P){if(time-(P.fl||-9)<.05){const m=muzzle();add(...m,.5,[.6,.95,1],.55)}
+ if(mode=='play'&&P){if(P.jet)add(P.x+Math.sin(yaw)*.3,P.y+.9,P.z+Math.cos(yaw)*.3,.2,[.45,.85,1],.8+Math.random()*.3);if(time-arcG.t<.16)add(arcG.x,arcG.y,arcG.z,.12,[.45,.8,1],1.5);if(time-(P.fl||-9)<.05){const m=muzzle();add(...m,.5,[.6,.95,1],.55)}
   const s=shots.map(s=>[hyp(s.x-P.x,s.z-P.z),s]).filter(s=>s[0]<55).sort((a,b)=>a[0]-b[0]).slice(0,tc()?2:4);for(const[,q]of s)add(q.x,q.y,q.z,.55,q.rail?[.5,.95,1]:[1,.24,.1],.85);
   const f=foes.filter(e=>e.hp>0&&hyp(e.x-P.x,e.z-P.z)<50).sort((a,b)=>hyp(a.x-P.x,a.z-P.z)-hyp(b.x-P.x,b.z-P.z)).slice(0,tc()?1:3);for(const e of f){const s=Math.sin(e.a),c=Math.cos(e.a);add(e.x+s*.22,e.y+(e.k=='drift'?.4:1.72),e.z+c*.22,.02,[1,.2,.1],1.15,s*.98,-.16,c*.98,.95)}}
  const lk=sm(.25,.6,dustAt(P.z));if(lk>0||mode=='title'){const all=mode=='title'?SHOW:pals.filter(a=>a.n&&!a.down&&a.r2.g.visible).map(a=>a.r2);for(const r of[...(me.g.visible?[me]:[]),...all]){r.g.updateMatrixWorld();const m=r.g.matrixWorld.elements,x=m[8],z=m[10],y=1.72-(r.c||0)*.36;add(m[12]+x*.17,m[13]+y,m[14]+z*.17,.012,[1,.86,.6],(r==me&&mode!='title'?.2:.42)*Math.max(lk,.5),x*.985,-.1,z*.985,.94)}}
