@@ -35,13 +35,13 @@ r("function make(tint,par){const g=grp(par),m=new T.MeshStandardMaterial({map:tx
 r("m.userData.tc={value:new T.Color(tint)};m.onBeforeCompile=","if(R0.tex)m.userData.tc={value:new T.Color(tint)};if(R0.tex)m.onBeforeCompile=")
 r("m.customProgramCacheKey=()=>'manul';","if(R0.tex)m.customProgramCacheKey=()=>'manul';")
 r("r.eye.material.dispose()}}})();","r.eye.material.dispose()}}};\n"+w[w.index("const WBAL="):w.index("const gunG=")]+"const MAN=rigLib(self.ROBOT),SOL=rigLib(self.SOLDIER),SOL2=rigLib(self.SOLDIER2);")
-E=E.replace('/* ---------- pooled effects',open('vol.js').read()+'\n/* ---------- pooled effects',1)
+E=E.replace('/* ---------- pooled effects',(open('cloud.js').read()+open('vol.js').read())+'\n/* ---------- pooled effects',1)
 r("RT=tc()?new T.WebGLRenderTarget(w,h,o):new T.WebGLMultisampleRenderTarget(w,h,o);","RT=tc()?new T.WebGLRenderTarget(w,h,o):new T.WebGLMultisampleRenderTarget(w,h,o);RT.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);")
-r("const n={...o,depthBuffer:false};","const n={...o,depthBuffer:false},q=Math.max(vq?2:3,w/(vq>1?960:560));[V0,V1,R2].forEach(b=>b&&b.dispose());V0=new T.WebGLRenderTarget(w/q|0,h/q|0,n);V1=new T.WebGLRenderTarget(w/q|0,h/q|0,n);R2=new T.WebGLRenderTarget(w,h,n);")
+r("const n={...o,depthBuffer:false};","const n={...o,depthBuffer:false},q=Math.max(vq?2:3,w/(vq>1?960:560));[V0,V1,R2].forEach(b=>b&&b.dispose());V0=new T.WebGLRenderTarget(w/q|0,h/q|0,n);V1=new T.WebGLRenderTarget(w/q|0,h/q|0,n);R2=new T.WebGLRenderTarget(w,h,n);cldSize(w,h,n);")
 r("function drawScene(){if(!RT){rn.setRenderTarget(null);rn.render(sc,cam);return}","function drawScene(){if(!RT){rn.setRenderTarget(null);rn.render(sc,cam);xray(null);return}")
 r("front?clamp(1.7-far,0,1):0)","front?clamp(1.7-far,0,1)*(1-.88*Math.min(1,stormK*1.6)):0)")
 r("brP.uniforms.a.value=RT.texture;","volume();xray(R2);brP.uniforms.a.value=R2.texture;");r("u.a.value=RT.texture;","u.a.value=R2.texture;")
-r("const skyU={t:{value:0},","const skyU={du:{value:0},t:{value:0},");r("fragmentShader:SKYF+`varying vec3 d;void main(){","fragmentShader:SKYF+`uniform float du;varying vec3 d;void main(){")
+r("const skyU={t:{value:0},","const skyU={vc:{value:0},du:{value:0},t:{value:0},");r("fragmentShader:SKYF+`varying vec3 d;void main(){","fragmentShader:SKYF+`uniform float du,vc;varying vec3 d;void main(){")
 r("gl_FragColor=vec4(c,1.);\n#include <encodings","c=mix(c,vec3(.74,.46,.31)+vec3(.35,.22,.1)*pow(s,6.),du*(1.-.45*smoothstep(.1,.7,n.y)));gl_FragColor=vec4(c,1.);\n#include <encodings")
 w=w[:w.index("const WBAL=")]+w[w.index("const gunG="):]
 r("Math.atan2(P.y+1.1-e.y-1.6,Math.max(1,hyp(P.x-e.x,P.z-e.z)))","Math.atan2(e.tp.y+e.tp.ch-e.y-1.6,Math.max(1,hyp(e.tp.x-e.x,e.tp.z-e.z)))")
@@ -78,7 +78,7 @@ st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
 def y9(t,a,b,n=1):
     assert a in t,a[:90];return t.replace(a,b,n)
-E=y9(E,"if(R0.tex)m.userData.tc={value:new T.Color(tint)};","if(R0.tex){m.userData.tc={value:new T.Color(tint)};surf(m,10,.8,.45)}")
+E=y9(E,'c=mix(c,cl,k*.72);','c=mix(c,cl,k*.72*(1.-vc*.72));');E=y9(E,'*.034*s.z','*.012*s.z');E=y9(E,"if(R0.tex)m.userData.tc={value:new T.Color(tint)};","if(R0.tex){m.userData.tc={value:new T.Color(tint)};surf(m,10,.8,.45)}")
 i9=E.index("const rn=new T.WebGLRenderer(");j9=E.index(";",E.index("new T.PerspectiveCamera(",i9))+1
 E=E[:j9]+"\n"+open('mat.js').read()+E[j9:]
 E=y9(E,"new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16})","surf(new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16}),-1)")
