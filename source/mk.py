@@ -72,11 +72,11 @@ fo=z(fo,'noise(.3,.4,500);',"snd('splash',.8,at3(e,0),{ref:12});")
 print('left foes',re.findall(r"(?:sfx\.\w+|noise|tone)\([^;]{0,60}",gn+fo))
 assert " P." not in fo and "hoop" not in fo
 bs=cut("function bossStep(d)","function hitBoss(").replace("foes.length<3","foes.length<5").replace("sfx.shot();open()","snd('cannon',1.1,[b.x,4,b.z],{r:.85,ref:20,s:.4});open()").replace("b.y=0;sfx.boom();","b.y=0;bang(b.x,.5,b.z,1.1,.7);snd('crunch',.8,[b.x,1,b.z],{r:.5,ref:20});").replace("b.s='leap';","b.s='leap';snd('whoosh',1,[b.x,4,b.z],{r:.35,ref:22});")
-fl=cut("const floorAt=","function foe(");dr=cut("function drop(e)","function addPal")
+fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorAt.p=p||{};return CQ&&b<=0&&Math.abs(x)>31?hgt(x,z):b}');dr=cut("function drop(e)","function addPal")
 ef=cut(" // effects\n","let camD=")
 st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -98,7 +98,7 @@ fieldset .wide{grid-column:1/-1}#up{background:#170b20f2}#up>div{margin:auto;wid
 #or{font-size:14px;text-shadow:0 1px 3px #000}
 #gun{position:absolute;right:20px;bottom:18px;text-align:right;text-shadow:0 2px 6px #000}#am{font:44px/1 "Saira Stencil One",Impact,sans-serif}
 #cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#170b20cc;border-radius:8px;padding:8px 16px;max-width:min(560px,70vw);text-align:center}
-#use{position:absolute;left:50%;top:60%;transform:translateX(-50%);background:#ffc34d;color:#331506;font-weight:700;border-radius:8px;padding:6px 14px;white-space:nowrap}
+#use{pointer-events:auto;z-index:3;position:absolute;left:50%;top:60%;transform:translateX(-50%);background:#ffc34d;color:#331506;font-weight:700;border-radius:8px;padding:6px 14px;white-space:nowrap}
 """)
 qc("#x{position","#ouch{","""#x{position:absolute;left:50%;top:50%;--g:10px}#x i{position:absolute;background:#fff;box-shadow:0 0 3px #000}#x i:nth-child(1),#x i:nth-child(2){width:9px;height:2px;top:-1px}#x i:nth-child(1){right:var(--g)}#x i:nth-child(2){left:var(--g)}#x i:nth-child(3),#x i:nth-child(4){width:2px;height:9px;left:-1px}#x i:nth-child(3){bottom:var(--g)}#x i:nth-child(4){top:var(--g)}#x.on i{background:var(--brass);transform:scale(1.5)}
 """)
@@ -113,12 +113,12 @@ q("#tb button.dn{","#tb button{font-size:14px}#tb .big{grid-column:1/-1;width:au
 qc("#talk{position","#card{background","")
 qc("<h1>The ninth bell</h1>",'<label for="nm">',"<h1>Mudlarks</h1>\n<p>The Foundry holds the marsh with rifles, mortars and iron. You are the newest soldier in the Mudlarks, river infantry who never leave anyone behind.</p>\n")
 qc("<fieldset><legend>Temperament",'<div class="row"><button id="go"','')
-qc('<b>Mouse</b> looks','</p><p id="cr">','<b>WASD</b> moves, <b>Shift</b> sprints, <b>C</b> crouches, or slides mid-sprint. <b>Left click</b> fires, <b>right click</b> aims, <b>R</b> reloads, <b>G</b> throws a charge. <b>F</b> orders your squad, <b>E</b> helps someone up, <b>V</b> switches view. <b>Q</b> swaps weapon, <b>X</b> scans. Hold <b>Space</b> in the air to fly.')
+qc('<b>Mouse</b> looks','</p><p id="cr">','<b>WASD</b> moves, <b>Shift</b> sprints, <b>C</b> crouches, or slides mid-sprint. <b>Left click</b> fires, <b>right click</b> aims, <b>R</b> reloads, <b>G</b> throws a charge. <b>F</b> orders your squad, <b>E</b> helps someone up, <b>V</b> switches view. <b>T</b> swaps weapon, <b>X</b> scans. Hold <b>Space</b> in the air to fly.')
 qc('<section id="talk"','<section id="card"','')
-q('<fieldset><legend>View','<fieldset class="two"><legend>Mission</legend><label><input type="radio" name="ms" value="1" checked>1. The bell yard</label><label><input type="radio" name="ms" value="2">2. The Iron Strand</label><label class="wide"><input type="radio" name="ms" value="3">Hold the Line<span id="bw">Endless waves, new upgrades</span></label></fieldset>\n<fieldset class="two"><legend>Weapons, pick two</legend><label><input type="checkbox" name="wp" value="0" checked>Rifle<span>Fast and steady</span></label><label><input type="checkbox" name="wp" value="1" checked>Scattergun<span>Brutal up close</span></label><label><input type="checkbox" name="wp" value="2">Long rifle<span>Zooms, pierces armour</span></label><label><input type="checkbox" name="wp" value="3">Arc launcher<span>Lightning that jumps</span></label></fieldset>\n<fieldset><legend>View')
+q('<fieldset><legend>View','<fieldset class="two"><legend>Mission</legend><label><input type="radio" name="ms" value="1" checked>1. The bell yard</label><label><input type="radio" name="ms" value="2">2. The Iron Strand</label><label class="wide"><input type="radio" name="ms" value="3">Hold the Line<span id="bw">Endless waves, new upgrades</span></label><label class="wide"><input type="radio" name="ms" value="4">The Five Bells<span>Capture posts on a big battlefield. Walkers and fighters to use.</span></label></fieldset>\n<fieldset class="two"><legend>Weapons, pick two</legend><label><input type="checkbox" name="wp" value="0" checked>Rifle<span>Fast and steady</span></label><label><input type="checkbox" name="wp" value="1" checked>Scattergun<span>Brutal up close</span></label><label><input type="checkbox" name="wp" value="2">Long rifle<span>Zooms, pierces armour</span></label><label><input type="checkbox" name="wp" value="3">Arc launcher<span>Lightning that jumps</span></label></fieldset>\n<fieldset><legend>View')
 q('<script src="robot.js"></script>','<section id="up" class="scr" hidden><div><h2 id="uh"></h2><p id="us"></p><div id="ug"></div></div></section>\n<script src="robot.js"></script>')
 q('<script src="robot.js"></script>','<script src="robot.js"></script>\n<script src="soldier.js"></script>\n<script src="army.js"></script>')
-w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.',[]")
+w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.'+(CQ?' In a Heron, the mouse steers, W and S change speed, Shift boosts and G drops a bomb. In a Mudcrab, G launches rockets. Hold E to get in or out.':''),[]")
 _t="o.man.m.emissive.copy(o.m.emissive);"
 assert E.count(_t)==1
 E=E.replace(_t,_t+"if(e.el&&e.hurt<=0){const k=e.el=='volatile'?.55+.45*Math.sin(t*9+e.id):1;o.man.m.emissive.set(e.el=='tough'?'#6a4800':e.el=='fast'?'#00506a':'#b01800').multiplyScalar(k)}")
