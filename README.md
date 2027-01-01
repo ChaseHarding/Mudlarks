@@ -8,6 +8,11 @@ Open `index.html` in a browser. It needs an internet connection the first time, 
 
 To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
 
+## Missions
+
+1. The bell yard: push through the line in a dust storm.
+2. The Iron Strand: ride the first boat of a beach landing, breach the sea wall and bring down a walking furnace.
+
 ## Controls
 
 | Key | Action |
@@ -25,7 +30,8 @@ To play it from a link, turn on GitHub Pages: Settings > Pages > Deploy from a b
 - `index.html`: the whole game, ready to run. Make changes here.
 - `robot.js`: the enemy robot model.
 - `soldier.js`: the soldier and rifle models.
-- `source/`: the mission code (`war.js`), dust storm (`vol.js`), air battle (`sky.js`) and sound and music (`snd.js`) on their own, for reading. The game does not load them.
+- `army.js`: tiny versions of both, used for the crowds in mission two.
+- `source/`: the mission code (`war.js`), dust storm (`vol.js`), air battle (`sky.js`) sound and music (`snd.js`) and mission two (`l2.js`) on their own, for reading. The game does not load them.
 
 ## Credits
 
