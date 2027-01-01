@@ -76,7 +76,7 @@ fl=cut("const floorAt=","function foe(").replace('floorAt.p=p;return b}','floorA
 ef=cut(" // effects\n","let camD=")
 st=cut("{const s=$('stick')","document.querySelectorAll('#tb button')")
 E=E.replace('@@FUSE@@',open('fuse.js').read())
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -118,7 +118,7 @@ qc('<section id="talk"','<section id="card"','')
 q('<fieldset><legend>View','<fieldset class="two"><legend>Mode</legend><label class="wide"><input type="radio" name="ms" value="4" checked>The Five Bells<span>Land on the beach, take the bell towers and hold them. Walkers, fighters and speeders to use.</span></label><label class="wide"><input type="radio" name="ms" value="3">Hold the Line<span id="bw">Endless waves, new upgrades</span></label></fieldset>\n<fieldset class="two"><legend>Class</legend><label><input type="radio" name="cl" value="0" checked>Rifleman<span>Air strike, extra charges</span></label><label><input type="radio" name="cl" value="1">Heavy<span>Rotary cannon, shield</span></label><label><input type="radio" name="cl" value="2">Scout<span>Long rifle, marks robots</span></label><label><input type="radio" name="cl" value="3">Medic<span>Healing lantern, quick revives</span></label><label class="wide"><input type="radio" name="cl" value="4">Engineer<span>Turret, arc launcher, repairs vehicles</span></label></fieldset>\n<fieldset><legend>View')
 q('<script src="robot.js"></script>','<section id="up" class="scr" hidden><div><h2 id="uh"></h2><p id="us"></p><div id="ug"></div></div></section>\n<script src="robot.js"></script>')
 q('<script src="robot.js"></script>','<script src="robot.js"></script>\n<script src="soldier.js"></script>\n<script src="army.js"></script>')
-w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.'+(CQ?' In a Heron, the mouse steers, W and S change speed, Shift boosts and G drops a bomb. In a Mudcrab, G launches rockets. On a Skimmer, Shift boosts, Space hops and G drops a charge. Hold E to get in or out.':''),[]")
+w=w.replace("slam down.',[]","slam down. Enemy robots: Robot M.A.N.U.L. by Milin Andrei, CC BY 4.0, modified.'+(CQ?' In a Heron, the mouse steers, W and S change speed, Shift boosts and G drops a bomb. In a Mudcrab, G launches rockets. On a Skimmer, Shift boosts, Space hops and G drops a charge. In Ironback, G launches rockets and Space stomps. Hold E to get in or out.':''),[]")
 _t="o.man.m.emissive.copy(o.m.emissive);"
 assert E.count(_t)==1
 def zz(t,a,b,n=1):
