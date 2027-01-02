@@ -7,7 +7,7 @@ const inCh=(x,z)=>TCH.some(c=>x>c[0]&&x<c[1]&&z>c[2]&&z<c[3]),moundH=(x,z)=>{con
 function mound(x,z){x-=TC[0];z-=TC[1];if(Math.abs(x)>31||Math.abs(z)>24)return 0;return inCh(x,z)?0:moundH(x,z)}
 /* both halves slope from the sand up to a torn lip over the bell */
 const SH={a:5,b:23,w:5,h:4.4};function shipH(x,z){const u=Math.abs(x-WC[0]);if(u<SH.a||u>SH.b||Math.abs(z-WC[1])>SH.w)return 0;return SH.h*Math.min(1,(SH.b-u)/(SH.b-SH.a-4))}
-function extraH(x,z){return(x>-32&&x<32?mound(x,z):0)+(x<-90&&x>-142?shipH(x,z):0)+rampAt(x,z)}
+function extraH(x,z){return x>1000?hullG(x,z):(x>-32&&x<32?mound(x,z):0)+(x<-90&&x>-142?shipH(x,z):0)+rampAt(x,z)}
 const land=(x,z)=>(Math.abs(x)>31?hgt(x,z):0)+extraH(x,z);
 /* climbing: knee-high is a step, chest-high a scramble, anything taller is a wall */
 const CLIMB=2.3;function scramble(d){const g=gy(P.x,P.z),r=g-P.y;if(r<=.5||P.veh)return;const ox=P.x-P.vx*d,oz=P.z-P.vz*d,v=hyp(P.vx,P.vz)||1,a=gy(P.x,oz)-P.y<=.5,b=gy(ox,P.z)-P.y<=.5;if(a&&Math.abs(P.vx)>v*.62){P.z=oz;return}if(b&&Math.abs(P.vz)>v*.62){P.x=ox;return}P.x=ox;P.z=oz;if(r<CLIMB&&v>1.2){if(!(P.clt>time-.3))snd('cloth',.5,null,{s:0});P.clt=time;P.vy=4.4;P.on=false;P.y+=.03}}

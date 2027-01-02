@@ -84,7 +84,7 @@ E=E[:j9]+"\n"+open('mat.js').read()+E[j9:]
 E=y9(E,"new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16})","surf(new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16}),-1)")
 E=y9(E,"const grassM=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4});","const grassM=surf(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4}),-1);")
 E=y9(E,"function setHQ(v){hq=v;","function setHQ(v){hq=v;detailQ();")
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read().replace('/*@FLEET*/',open('fleet.js').read()).replace('/*@GUNS*/',open('guns.js').read())).replace('@@KIT@@',(open('kit.js').read()+open('sights.js').read())).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@BEACON@@',open('beacon.js').read()+open('ship.js').read()).replace('@@FLORA@@',open('flora.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',(open('skim.js').read()+open('cock.js').read())).replace('@@CLS@@',open('cls.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read().replace('/*@FLEET*/',open('fleet.js').read()).replace('/*@GUNS*/',open('guns.js').read())).replace('@@KIT@@',(open('kit.js').read()+open('sights.js').read())).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@BEACON@@',open('beacon.js').read()+open('ship.js').read()).replace('@@FLORA@@',open('flora.js').read()).replace('@@GIANT@@',(open('giant.js').read()+open('hold.js').read()+open('board.js').read())).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',(open('skim.js').read()+open('cock.js').read())).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -137,7 +137,7 @@ E=zz(E,"EY={drift:","EY={mend:['#8fffa0','#e8ffe8',1.3],rigg:['#8fc0ff','#ffffff
 E=zz(E,"const TINT={","const TINT={mend:'#3fae58',rigg:'#3f6fd0',")
 E=zz(E,"o.k=0;o.pose=(e,t)=>pose(o,e,t);","if(k=='mend'||k=='rigg')gearUp(o,k);o.k=0;o.pose=(e,t)=>pose(o,e,t);")
 w=zz(w,"drift:1,shield:2.3}[k],","drift:1,shield:2.3}[k]||2.1,")
-w=zz(w,"[want,str]=gunner(e,q,d);","{[want,str]=gunner(e,q,d);if(e.sq)[want,str]=sqMove(e,want,str)}")
+w=zz(w,"[want,str]=gunner(e,q,d);","{[want,str]=gunner(e,q,d);if(e.sq)[want,str]=sqMove(e,want,str);if(e.ab)[want,str]=abMove(e,want,str)}")
 w=zz(w,"clamp(angd(Math.atan2(dx,dz),e.a)","clamp(angd(e.fa??Math.atan2(dx,dz),e.a)")
 w=zz(w,"{e.dead=1;st.broke++;shatter(","{e.dead=1;st.broke++;foeDown(e);shatter(")
 w=zz(w,"function gunner(e,q,d){const los=clear(e),sw=Math.sin(time*.8+e.id*3);","function gunner(e,q,d){if(e.k=='mend'||e.k=='rigg'){const r=crewAct(e,q,d);if(r)return r}const los=clear(e),sw=Math.sin(time*.8+e.id*3);")
@@ -151,6 +151,11 @@ E=E[:_i]+"bellG.position.y=11;{const m=glo('#ffcf8a'),k=mesh(new T.OctahedronGeo
 _b='b.rotation.y=t*.1+i;'
 assert _b in E+w
 E,w=[q.replace(_b,'b.rotation.y=b.r0+Math.sin(t*.03+i)*.06;') for q in(E,w)]
+a_='function solid(o,r){for(const b of BL)'
+assert (E+w).count(a_)==1
+E=E.replace(a_,'function solid(o,r){if(o.x>1000)abSolid(o,r);for(const b of BL)');w=w.replace(a_,'function solid(o,r){if(o.x>1000)abSolid(o,r);for(const b of BL)')
+assert '||e.ar;e.ph' in w
+w=w.replace('||e.ar;e.ph','||e.ar||e.rush;e.ph',1)
 open('index.html','w').write(h+E+w)
 
 print('left all',sorted(set(re.findall(r'(?:sfx\.\w+|noise|windSnd)\([^;]{0,60}',(h+E+w)))))
