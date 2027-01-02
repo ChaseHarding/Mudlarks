@@ -12,6 +12,10 @@ const plate=(p,t=.14,b=.09)=>{const P_=[],N=[],E=[],cx=p.reduce((s,q)=>s+q[0],0)
  for(let i=0;i<p.length;i++){const k=(i+1)%p.length,W=m[i].distanceTo(m[k]);for(const r of[u,d]){T3(m[i],m[k],r[k],W,b,[[0,0],[1,0],[1,1]]);T3(m[i],r[k],r[i],W,b,[[0,0],[1,1],[0,1]])}if(i>0&&i<p.length-1){T3(u[0],u[i],u[k],0,-1,z0);T3(d[0],d[i],d[k],0,-1,z0)}}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('aE',new T.Float32BufferAttribute(E,4));return g},flip=p=>p.map(([x,y])=>[-x,y]);
 const craftM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.82,envMapIntensity:1.55,side:T.DoubleSide}),9,1.9,.08),OCT=[.41,.41];
+/* walker yard: eight-sided drums stood on end, and armour for legs that stretch to fit */
+const walkM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.82,envMapIntensity:1.5,side:T.DoubleSide}),9,2.7,.3),crabM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.8,envMapIntensity:1.45,side:T.DoubleSide}),9,1.35,.3),
+ ring8=S=>loft(S.map(([z,r,k=1])=>[z,r,r*k,0,...OCT])),UPR=-PI/2;
+const wPart=(par,q,m,sh=true)=>{const o=new T.Mesh(fuse(q),m);o.castShadow=o.receiveShadow=sh;par.add(o);return o};
 /* Heron: ours. Cranked gull wings that end in spread steel feathers, a spear of a beak, turbines at the roots */
 const HG=(()=>{const A='#a3a2a8',B='#58575f',C='#1d1c21',P='#c4c2c6',Y='#e0a41c',te='#36a5a0',q=[];
  q.push([loft([[-3.7,.3,.3,.12],[-3.1,.6,.5,.06],[-1,.82,.66],[.9,.78,.6],[2.1,.48,.42,-.05]]),A],[loft([[2,.45,.37,-.05,.5],[3.3,.24,.22,-.1,.5],[5,.05,.05,-.2]]),P],[loft([[1.9,.5,.12,-.38,.8],[3.1,.26,.08,-.3,.8]]),C],[loft([[-3.3,.26,.16,.62,.7,1],[-.7,.42,.2,.72,.7,1],[.1,.36,.1,.66,.7,1]]),B],[loft([[2.2,.5,.44,-.05],[2.5,.45,.4,-.06]]),Y],[loft([[-2.6,.5,.16,-.56,1,.7],[.7,.5,.18,-.6,1,.7],[1.5,.3,.08,-.48,1,.7]]),B]);
