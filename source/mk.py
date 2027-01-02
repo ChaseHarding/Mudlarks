@@ -84,7 +84,7 @@ E=E[:j9]+"\n"+open('mat.js').read()+E[j9:]
 E=y9(E,"new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16})","surf(new T.MeshStandardMaterial({map:turf,color:'#a9b8a4',roughness:1,envMapIntensity:.16}),-1)")
 E=y9(E,"const grassM=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4});","const grassM=surf(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8,envMapIntensity:.4}),-1);")
 E=y9(E,"function setHQ(v){hq=v;","function setHQ(v){hq=v;detailQ();")
-w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read()).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@FLORA@@',open('flora.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
+w=w.replace('@@SKY@@',open('sky.js').read()).replace('@@L2@@',open('l2.js').read().replace('/*@FLEET*/',open('fleet.js').read())).replace('@@KIT@@',open('kit.js').read()).replace('@@END@@',open('end.js').read()).replace('@@CQ@@',open('cq.js').read()).replace('@@FLORA@@',open('flora.js').read()).replace('@@GIANT@@',open('giant.js').read()).replace('@@SQUAD@@',open('squad.js').read()).replace('@@BELLS@@',open('bells.js').read()).replace('@@SKIM@@',open('skim.js').read()).replace('@@CLS@@',open('cls.js').read())
 for k,v in dict(FLOOR=fl,DROP=dr,BOSS=bs,GUNNER=gn,FOES=fo,EFFECTS=ef,STICK=st).items():
     assert '@@'+k+'@@' in w;w=w.replace('@@'+k+'@@',v)
 # page shell
@@ -146,6 +146,9 @@ _f='if(e.vy<=0&&e.y<=f){e.y=f;'
 assert _f in w,'foe floor'
 w=w.replace(_f,'if(e.vy<=0&&e.y<=f){e.y=CQ&&f-e.y>.5?e.y+.1:f;',1)
 E=E.replace(_t,_t+"if(e.el&&e.hurt<=0){const k=e.el=='volatile'?.55+.45*Math.sin(t*9+e.id):1;o.man.m.emissive.set(e.el=='tough'?'#6a4800':e.el=='fast'?'#00506a':'#b01800').multiplyScalar(k)}")
+_b='b.rotation.y=t*.1+i;'
+assert _b in E+w
+E,w=[q.replace(_b,'b.rotation.y=b.r0+Math.sin(t*.03+i)*.06;') for q in(E,w)]
 open('index.html','w').write(h+E+w)
 
 print('left all',sorted(set(re.findall(r'(?:sfx\.\w+|noise|windSnd)\([^;]{0,60}',(h+E+w)))))
