@@ -158,6 +158,8 @@ assert '||e.ar;e.ph' in w
 w=w.replace('||e.ar;e.ph','||e.ar||e.rush;e.ph',1)
 from dif import dif
 h,E,w=dif(h,E,w)
+from pkp import peek
+h,E,w=peek(h,E,w)
 open('index.html','w').write(h+E+w)
 
 print('left all',sorted(set(re.findall(r'(?:sfx\.\w+|noise|windSnd)\([^;]{0,60}',(h+E+w)))))
