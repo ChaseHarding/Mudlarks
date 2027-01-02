@@ -162,6 +162,8 @@ from pkp import peek
 h,E,w=peek(h,E,w)
 from snp import snow
 h,E,w=snow(h,E,w)
+from opt import opt
+h,E,w=opt(h,E,w)
 open('index.html','w').write(h+E+w)
 
 print('left all',sorted(set(re.findall(r'(?:sfx\.\w+|noise|windSnd)\([^;]{0,60}',(h+E+w)))))
