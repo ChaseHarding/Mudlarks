@@ -43,4 +43,4 @@ const DRD_G=(()=>{const A='#54474b',B='#37303a',C='#1b181e',P='#6e646a',R_='#6d2
 const bigShip=(G,x,y,z,r,s,p)=>{const m=new T.Mesh(G.g,fleetM);m.position.set(x,y,z);m.rotation.y=r;m.scale.setScalar(s);m.add(new T.Mesh(G.l,litM));if(p)p.add(m);return m};
 /* the rust barges of old are escorts of the same yard now */
 barges.forEach((b,i)=>{while(b.children.length)b.remove(b.children[0]);b.scale.setScalar(1);const[x,y,z,r]=[[-150,104,-150,1.1],[36,126,-214,-1.2],[176,98,-168,-1.05],[-52,142,-150,1.35],[112,142,-112,-.8],[-214,128,-70,.95]][i];b.position.set(x,y,z);b.r0=r;b.add(bigShip(DRD_G,0,0,0,0,[.42,.46,.36,.34,.32,.38][i]))});
-const arks=[[-128,126,-14,.2,1],[104,134,118,-.15,1],[212,116,-24,-.34,.92],[-250,122,96,.3,1.05]].map(([x,y,z,r,s])=>bigShip(ARK_G,x,y,z,PI+r,s,L2)),dreads=[[226,142,-246,-1.1,1.15],[-236,150,-270,1.15,1.25]].map(([x,y,z,r,s])=>bigShip(DRD_G,x,y,z,r,s,L2));
+const arks=[[-136,146,-10,.2,1.35],[104,134,118,-.15,1],[212,116,-24,-.34,.92],[-250,122,96,.3,1.05]].map(([x,y,z,r,s])=>bigShip(ARK_G,x,y,z,PI+r,s,L2)),dreads=[[150,158,-206,-1.15,1.45],[-236,150,-270,1.15,1.25]].map(([x,y,z,r,s])=>bigShip(DRD_G,x,y,z,r,s,L2));
