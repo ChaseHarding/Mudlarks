@@ -1,0 +1,2 @@
+/* clear the desert away: this battlefield brings its own scenery */
+if(SN){for(const c of sc.children.slice(n0_))if(c!==L2)sc.remove(c);while(L2.children.length>snT)L2.remove(L2.children[L2.children.length-1]);for(const k in WK)WK[k].length=0;PL.push({x:0,z:-97,hw:310,hd:131,y:-1.55});LAMPS.push([0,900],[-8,-50],[8,-50],[-8,-150],[8,-150],[-70,-96],[70,-104],[-14,-204],[14,-204]);sea.visible=false}
