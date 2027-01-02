@@ -5,7 +5,7 @@ const magOf=k=>Math.round(WEAP[k].mag*UP.mag),rlOf=()=>G().rl*UP.rl;
 const ARENAS=[
 {n:'Reed village',lv:1,cp:1,z:-50,lo:-72,hi:-36,x:19,sp:[-71,-66],sx:10},
 {n:'The mortar bank',lv:1,cp:3,z:-130,lo:-153,hi:-114,x:19,sp:[-154,-148],sx:11},
-{n:'The bell yard',lv:1,cp:4,z:-190,lo:-221,hi:-172,x:25,sp:[-222,-212],sx:16},
+{n:'The beacon yard',lv:1,cp:4,z:-190,lo:-221,hi:-172,x:25,sp:[-222,-212],sx:16},
 {n:'The sea wall',lv:2,cp:1,z:-36,lo:-59,hi:-14,x:24,sp:[-58.5,-57.5],sx:22,y:7.5},
 {n:'The trenches',lv:2,cp:2,z:-90,lo:-118,hi:-71,x:24,sp:[-122,-117],sx:22},
 {n:'The kiln yard',lv:2,cp:3,z:-134,lo:-160,hi:-114,x:24,sp:[-166,-160],sx:22}];
