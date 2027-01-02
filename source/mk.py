@@ -156,6 +156,8 @@ assert (E+w).count(a_)==1
 E=E.replace(a_,'function solid(o,r){if(o.x>1000)abSolid(o,r);for(const b of BL)');w=w.replace(a_,'function solid(o,r){if(o.x>1000)abSolid(o,r);for(const b of BL)')
 assert '||e.ar;e.ph' in w
 w=w.replace('||e.ar;e.ph','||e.ar||e.rush;e.ph',1)
+from dif import dif
+h,E,w=dif(h,E,w)
 open('index.html','w').write(h+E+w)
 
 print('left all',sorted(set(re.findall(r'(?:sfx\.\w+|noise|windSnd)\([^;]{0,60}',(h+E+w)))))
