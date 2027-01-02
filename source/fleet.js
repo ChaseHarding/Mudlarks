@@ -1,10 +1,4 @@
 /* ========== the fleets: armoured capital ships, ours striped yellow, theirs striped orange ========== */
-/* a hull skinned over eight-sided ribs: [z, half width, half height, centre y, flat top share, flat belly share] */
-const loft=S=>{const P_=[],N=[],E=[],a=new T.Vector3,b=new T.Vector3,n=new T.Vector3,ring=([z,w,h,y=0,t=.62,u=.55])=>[[-w*u,y-h],[w*u,y-h],[w,y-h*.42],[w,y+h*.36],[w*t,y+h],[-w*t,y+h],[-w,y+h*.36],[-w,y-h*.42]].map(p=>new T.Vector3(p[0],p[1],z)),
- tri=(p,q,r,W,V,uv)=>{n.crossVectors(a.subVectors(q,p),b.subVectors(r,p));if(n.lengthSq()<1e-8)return;n.normalize();[p,q,r].forEach((v,i)=>{P_.push(v.x,v.y,v.z);N.push(n.x,n.y,n.z);E.push(uv[i][0],uv[i][1],W,-V)})},R_=S.map(ring);
- for(let i=0;i<R_.length-1;i++)for(let k=0;k<8;k++){const A=R_[i][k],B=R_[i][(k+1)%8],C=R_[i+1][(k+1)%8],D=R_[i+1][k],W=A.distanceTo(B),V=A.distanceTo(D);tri(A,B,C,W,V,[[0,0],[1,0],[1,1]]);tri(A,C,D,W,V,[[0,0],[1,1],[0,1]])}
- for(const[q,f]of[[R_[0],1],[R_[R_.length-1],0]])for(let k=1;k<7;k++){const t=f?[q[0],q[k+1],q[k]]:[q[0],q[k],q[k+1]];tri(...t,0,-1,[[0,0],[0,0],[0,0]])}
- const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('aE',new T.Float32BufferAttribute(E,4));return g};
 const fleetM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.85,envMapIntensity:1.5}),9,10,0),bitternM=surf(new T.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.8,envMapIntensity:1.4,side:T.DoubleSide}),9,2.6,.25),litM=new T.MeshBasicMaterial({vertexColors:true,fog:false});
 const gunT=(q,x,y,z,s,f,c,d)=>q.push([cyl(1.7*s,2.1*s,1.1*s,8),d,x,y+f*.5*s,z],[box(2.6*s,1.5*s,3.4*s),c,x,y+f*1.6*s,z],[cyl(.24*s,.3*s,5.4*s,6),d,x-.6*s,y+f*1.7*s,z+3.8*s,PI/2],[cyl(.24*s,.3*s,5.4*s,6),d,x+.6*s,y+f*1.7*s,z+3.8*s,PI/2]);
 /* ours: a long keel, a stepped bridge, four slung engine pods and a blunt armoured bow */

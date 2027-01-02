@@ -64,8 +64,8 @@ const hull=grp();{const m=new T.Mesh(LG_,bitternM);m.castShadow=m.receiveShadow=
 const fortM=c=>surf(new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.85,envMapIntensity:1.5}),9,7,0);
 const forts=[[-120,72,-250],[110,88,-300]].map(([x,y,z],i)=>{const g=grp();g.position.set(x,y,z);mesh(cyl(20,13,9,10),fortM('#54474b'),0,0,0,g,false);mesh(cyl(13,19,5,10),fortM('#6d2f2a'),0,7,0,g,false);mesh(cyl(8,7,4,10),glo('#ff8a3c'),0,-6,0,g,false);for(let k=0;k<6;k++){const a=k*TAU/6;mesh(cyl(1.6,2.2,14,8),fortM('#37303a'),Math.cos(a)*11,12,Math.sin(a)*11,g,false);mesh(cyl(1.5,1.5,.5,8),glo('#ffae5a'),Math.cos(a)*11,19.2,Math.sin(a)*11,g,false)}return g});
 /* more fighters than anyone could count */
-const FN=PH?8:22,flH=new T.InstancedMesh(RG,shipM,FN),flR=new T.InstancedMesh(RG,shipM,FN);
-{const J=[HG.body,HG.l,HG.r],g=new T.BufferGeometry;for(const k of['position','normal','color']){const a=[].concat(...J.map(q=>Array.from(q.attributes[k].array)));g.setAttribute(k,new T.Float32BufferAttribute(a,3))}flH.geometry=g}for(const m of[flH,flR]){m.frustumCulled=false;L2.add(m)}
+const FN=PH?8:22,flH=new T.InstancedMesh(RG,craftM,FN),flR=new T.InstancedMesh(RG,craftM,FN);
+{const J=[HG.body,HG.l,HG.r],g=new T.BufferGeometry;for(const k of['position','normal','color','aE']){const a=[].concat(...J.map(q=>Array.from(q.attributes[k].array)));g.setAttribute(k,new T.Float32BufferAttribute(a,k=='aE'?4:3))}flH.geometry=g}for(const m of[flH,flR]){m.frustumCulled=false;L2.add(m)}
 
 /* ---------- the armies: real models, posed once, played back by the graphics card ---------- */
 const VF=20;function miniRig(M,G,poseAt){const rd=o=>{const b=Uint8Array.from(atob(o.bin),c=>c.charCodeAt(0)).buffer;let p=0;const t=(C,n)=>{const a=new C(b.slice(p,p+n*C.BYTES_PER_ELEMENT));p+=a.byteLength;return a};return{v:o.v,f:o.f,P:t(Float32Array,o.v*3),I:t(Uint16Array,o.f*3),S:t(Uint8Array,o.v*2),W:t(Uint8Array,o.v*2),C:t(Uint8Array,o.f*3),F:t(Uint8Array,o.f*4)}},a=rd(M),g=rd(G),n=a.v+g.v,D=new Float32Array(n*VF*4),v=new T.Vector3,u=new T.Vector3;
